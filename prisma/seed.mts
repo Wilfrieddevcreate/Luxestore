@@ -3,7 +3,7 @@ import { hash } from "bcryptjs";
 const { PrismaBetterSqlite3 } = await import("@prisma/adapter-better-sqlite3");
 const { PrismaClient } = await import("../app/generated/prisma/client.ts");
 
-const adapter = new PrismaBetterSqlite3({ url: "file:dev.db" });
+const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL || "file:dev.db" });
 const prisma = new PrismaClient({ adapter });
 
 const images: Record<string, string[]> = {
