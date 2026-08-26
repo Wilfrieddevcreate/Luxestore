@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Background shape — rounded hexagon -->
+  <rect width="120" height="120" rx="28" fill="#4f46e5"/>
+
+  <!-- Geometric "L" — bold, modern -->
+  <path d="M38 30 L38 78 L82 78" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Accent slash — dynamic cut through -->
+  <line x1="62" y1="30" x2="82" y2="58" stroke="white" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Diamond accent dot -->
+  <rect x="76" y="34" width="10" height="10" rx="2" transform="rotate(45 81 39)" fill="white" opacity="0.7"/>
+</svg>

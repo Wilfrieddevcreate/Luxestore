@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════
+   LIGHT MODE — Clean, warm, one accent
+   ═══════════════════════════════════════ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #fafaf9;
+  --color-bg-deep: #f2f1ef;
+  --color-bg-card: #ffffff;
+  --color-bg-elevated: #f5f4f2;
+  --color-bg-glass: rgba(255,255,255,0.65);
+  --color-bg-glass-strong: rgba(255,255,255,0.88);
+
+  --color-text-primary: #18181b;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #a1a1aa;
+  --color-text-inverse: #fafafa;
+
+  --color-border: rgba(0,0,0,0.07);
+  --color-border-strong: rgba(0,0,0,0.13);
+
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-accent-subtle: #eef2ff;
+  --color-accent-glow: rgba(79,70,229,0.25);
+
+  --color-success: #059669;
+  --color-success-subtle: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-subtle: #fffbeb;
+  --color-danger: #dc2626;
+  --color-danger-subtle: #fef2f2;
 }
 
+/* ═══════════════════════════════════════
+   DARK MODE — Deep, rich, luminous accent
+   ═══════════════════════════════════════ */
+.dark {
+  --color-bg: #09090b;
+  --color-bg-deep: #0f0f13;
+  --color-bg-card: #1a1a22;
+  --color-bg-elevated: #24242e;
+  --color-bg-glass: rgba(26,26,34,0.75);
+  --color-bg-glass-strong: rgba(26,26,34,0.92);
+
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b0;
+  --color-text-muted: #55556a;
+  --color-text-inverse: #09090b;
+
+  --color-border: rgba(255,255,255,0.08);
+  --color-border-strong: rgba(255,255,255,0.16);
+
+  --color-accent: #818cf8;
+  --color-accent-hover: #6366f1;
+  --color-accent-subtle: rgba(129,140,248,0.12);
+  --color-accent-glow: rgba(129,140,248,0.20);
+
+  --color-success: #34d399;
+  --color-success-subtle: rgba(52,211,153,0.12);
+  --color-warning: #fbbf24;
+  --color-warning-subtle: rgba(251,191,36,0.12);
+  --color-danger: #f87171;
+  --color-danger-subtle: rgba(248,113,113,0.12);
+}
+
+/* ═══════ Tailwind theme refs ═══════ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--color-bg);
+  --color-bg-deep: var(--color-bg-deep);
+  --color-bg-card: var(--color-bg-card);
+  --color-bg-elevated: var(--color-bg-elevated);
+  --color-bg-glass: var(--color-bg-glass);
+  --color-bg-glass-strong: var(--color-bg-glass-strong);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-subtle: var(--color-accent-subtle);
+  --color-accent-glow: var(--color-accent-glow);
+  --color-success: var(--color-success);
+  --color-success-subtle: var(--color-success-subtle);
+  --color-warning: var(--color-warning);
+  --color-warning-subtle: var(--color-warning-subtle);
+  --color-danger: var(--color-danger);
+  --color-danger-subtle: var(--color-danger-subtle);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ═══════ Base ═══════ */
+* { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { background: var(--color-bg); color: var(--color-text-primary); font-family: var(--font-sans), system-ui, sans-serif; overflow-x: hidden; }
+::selection { background: var(--color-accent); color: white; }
+
+/* ═══════ Animations ═══════ */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes float-slow { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-28px) rotate(4deg); } }
+@keyframes pulse-glow { 0%,100% { opacity: .4; transform: scale(1); } 50% { opacity: .7; transform: scale(1.04); } }
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-bg-deep) 25%, var(--color-bg-elevated) 50%, var(--color-bg-deep) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ═══════ Glass ═══════ */
+.glass {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-border);
 }
+.glass-strong {
+  background: var(--color-bg-glass-strong);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid var(--color-border-strong);
+}
+
+/* ═══════ Range slider ═══════ */
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 9999px; background: var(--color-border-strong); outline: none; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--color-accent); cursor: pointer; box-shadow: 0 0 0 4px var(--color-accent-glow); transition: box-shadow .2s, transform .2s; }
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); box-shadow: 0 0 0 6px var(--color-accent-glow); }
+input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--color-accent); cursor: pointer; border: none; box-shadow: 0 0 0 4px var(--color-accent-glow); }
