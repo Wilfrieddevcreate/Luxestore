@@ -2,22 +2,28 @@ services:
   - type: web
     name: luxestore
     runtime: node
-    plan: starter          # requis : le disque persistant n'existe pas sur le plan free
+    plan: free
     region: frankfurt
     branch: main
-    # Le disque persistant n'est monté qu'au runtime : les migrations tournent au démarrage, pas au build.
+    # Le disque n'est monté qu'au runtime : les migrations tournent au démarrage,
+    # jamais pendant le build. Le seed, lui, est géré par instrumentation.ts.
     buildCommand: npm ci && npx prisma generate && npm run build
     startCommand: npx prisma migrate deploy && npm start
     healthCheckPath: /shop
-    disk:
-      name: luxestore-data
-      mountPath: /var/data
-      sizeGB: 1
+    # ── Pour conserver les données entre deux redémarrages (plan Starter et +) ──
+    # Décommentez le bloc disk, passez plan à "starter" et mettez
+    # DATABASE_URL à file:/var/data/prod.db
+    # disk:
+    #   name: luxestore-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # Plan Free : système de fichiers éphémère, la base est reconstruite
+      # et repeuplée automatiquement à chaque démarrage.
       - key: DATABASE_URL
-        value: file:/var/data/prod.db
+        value: file:/tmp/luxestore.db
       - key: JWT_SECRET
         generateValue: true
       - key: NEXT_PUBLIC_APP_URL
