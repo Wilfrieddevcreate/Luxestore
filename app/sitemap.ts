@@ -3,6 +3,9 @@ import type { MetadataRoute } from "next";
 
 const BASE = process.env.NEXT_PUBLIC_APP_URL || "https://luxestore.com";
 
+// Généré à la demande : la base n'est pas accessible pendant le build (disque Render monté au runtime seulement).
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await prisma.product.findMany({
     select: { id: true, updatedAt: true },

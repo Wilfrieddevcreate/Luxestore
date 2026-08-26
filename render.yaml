@@ -5,8 +5,9 @@ services:
     plan: starter          # requis : le disque persistant n'existe pas sur le plan free
     region: frankfurt
     branch: main
-    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npm run build
-    startCommand: npm start
+    # Le disque persistant n'est monté qu'au runtime : les migrations tournent au démarrage, pas au build.
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm start
     healthCheckPath: /shop
     disk:
       name: luxestore-data
